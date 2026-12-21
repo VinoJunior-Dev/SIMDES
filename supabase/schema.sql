@@ -70,7 +70,7 @@ create policy "super admin manages profiles" on public.profiles for all to authe
 create policy "staff reads residents" on public.residents for select to authenticated using (public.has_role(array['super_admin','admin','petugas']::public.app_role[]));
 create policy "admins manage residents" on public.residents for all to authenticated using (public.has_role(array['super_admin','admin']::public.app_role[])) with check (public.has_role(array['super_admin','admin']::public.app_role[]));
 create policy "staff reads letters" on public.letters for select to authenticated using (public.has_role(array['super_admin','admin','petugas']::public.app_role[]));
-create policy "staff creates letters" on public.letters for insert to authenticated with check (public.has_role(array['super_admin','admin','petugas']::public.app_role[]));
+create policy "staff creates letters" on public.letters for insert to authenticated with check (public.has_role(array['super_admin','admin','petugas']::public.app_role[]) and status = 'diajukan' and reviewer_id is null);
 create policy "admins review letters" on public.letters for update to authenticated using (public.has_role(array['super_admin','admin']::public.app_role[])) with check (public.has_role(array['super_admin','admin']::public.app_role[]));
 create policy "public reads published news" on public.news for select to anon, authenticated using (is_published or public.has_role(array['super_admin','admin','petugas']::public.app_role[]));
 create policy "admins manage news" on public.news for all to authenticated using (public.has_role(array['super_admin','admin']::public.app_role[])) with check (public.has_role(array['super_admin','admin']::public.app_role[]));
