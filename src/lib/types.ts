@@ -1,0 +1,1 @@
+export type Person = { id: string; name: string; nik: string; gender: "Laki-laki" | "Perempuan"; age: number; birthDate?: string; createdAt?: string; job: string; familyCardNumber?: string; rw?: string; address?: string; rt: string; status: string; lat: number; lng: number };
